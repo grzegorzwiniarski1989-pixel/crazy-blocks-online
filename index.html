@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#100b24"><title>Crazy Blocks – 4 Player Battle</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div class="logo">⚡ CRAZY <span>BLOCKS</span></div><div class="tag">4 PLAYER BATTLE</div></header>
+<section id="lobby" class="panel">
+  <h1>Wskakuj do bitwy!</h1><p>Załóż pokój albo dołącz do znajomych. Maksymalnie 4 osoby.</p>
+  <label>Twój nick<input id="name" maxlength="16" placeholder="np. KlocekMaster" value="Gracz"></label>
+  <label>Kod pokoju <input id="room" maxlength="6" placeholder="np. X7QK" autocapitalize="characters"></label>
+  <div class="actions"><button id="create">⚡ Utwórz pokój</button><button id="join" class="secondary">Dołącz do pokoju</button></div>
+  <p class="hint">Aby stworzyć pokój, zostaw kod pusty. Pozostali wpisują otrzymany kod.</p>
+</section>
+<section id="waiting" class="panel hidden">
+  <div class="roomline">KOD POKOJU <strong id="roomCode">----</strong><button id="copy" class="tiny">Kopiuj</button></div>
+  <h2>Ekipa na starcie</h2><div id="players" class="players"></div>
+  <p id="waitMsg">Czekamy na ekipę…</p><button id="start">🚀 START – LET'S GO!</button>
+  <button id="leave" class="secondary">Opuść pokój</button>
+</section>
+<section id="game" class="hidden">
+  <div class="topbar"><div>POKÓJ <b id="gameCode"></b></div><div>CEL: <b>15 LINII</b></div><div id="connection">● ONLINE</div></div>
+  <div class="gamegrid">
+    <div class="boardwrap"><div class="boardtitle"><span id="myName">TY</span><span id="stats">0 pkt · 0 linii</span></div><div id="board" class="board"></div>
+      <div class="mobilecontrols"><button data-move="left">◀</button><button data-move="rotate">⟳</button><button data-move="right">▶</button><button data-move="down">▼</button><button data-move="drop">⤓</button></div>
+      <div class="powers"><button id="attack">💣 ATAK</button><button id="shield">🛡️ TARCZA</button><button id="chaos">🌀 CHAOS</button></div>
+    </div>
+    <aside><h3>RYWALE</h3><div id="opponents"></div><div class="rules"><b>CRAZY zasady</b><p>💣 Atak – dosypuje śmieciowej linii rywalowi.</p><p>🛡️ Tarcza – blokuje następny atak.</p><p>🌀 Chaos – odwraca sterowanie na chwilę.</p><p>Ułóż 15 linii, żeby wygrać!</p></div><button id="quit" class="secondary">Wyjdź z gry</button></aside>
+  </div>
+</section>
+<div id="toast" class="toast hidden"></div>
+<div id="winner" class="overlay hidden"><div class="winbox"><div class="crown">👑</div><h1 id="winnerText">WYGRANA!</h1><p>Król / Królowa klocków!</p><button id="again">🔁 REWANŻ</button></div></div>
+</main><script src="game.js"></script></body></html>
